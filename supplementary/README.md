@@ -225,7 +225,6 @@ for sample in alignments:
 
 | Metric | Value |
 |--------|-------|
-| Test samples analyzed | 200 |
 | Explainability methods | 7 |
 | HIGH/MODERATE confidence | 77-83% |
 | Factual alignment (SUPPORTED) | 100% |
