@@ -73,16 +73,6 @@ The structured output organizes discharge summaries into standardized clinical s
 | Optimizer | AdamW 8-bit | Paged for Qwen |
 | Weight decay | 0.05 | Regularization |
 
-### Training Statistics
-
-| Model | Parameters | Trainable | Training Time | Final Val Loss |
-|-------|------------|-----------|---------------|----------------|
-| Llama-3.1-8B | 8B | 1.04% | 3h 35m | 0.599 |
-| Mistral-7B | 7B | 1.04% | 4h 24m | 0.427 |
-| BioMistral-7B | 7B | 1.04% | 4h 25m | 0.377 |
-| Gemma-2-9B | 9B | 1.04% | 5h 21m | 0.445 |
-| Phi-3-Medium-14B | 14B | 1.04% | 6h 59m | 0.590 |
-| Qwen2.5-7B | 7B | 0.26% | 4h 22m | 0.768 |
 
 ### Few-Shot Prompt Template
 
@@ -232,8 +222,7 @@ Medications, Physical Exam, Investigations, Assessment, Discharge Condition, Fol
 
 ## Phase 3: Seven-Dimensional Explainability Framework
 
-To ensure clinical transparency, build trust in AI-assisted documentation, and enable safe deployment in real-world healthcare settings, we propose a model-agnostic, medical-specific explainability framework comprising seven complementary techniques:
-
+To ensure clinical transparency, build trust in AI-assisted documentation, and enable safe deployment in real-world healthcare settings, we propose a model-agnostic, medical-specific explainability framework comprising seven complementary techniques applied to all test samples from each of the six evaluated models. This provides clinical trust and interpretability for hybrid model-generated discharge summaries. Our approach provides insight into how the model makes decisions, evidence provenance, multi-dimensional confidence assessment, clinical reasoning transparency, counterfactual causal validation, sentence-level factual grounding, attention pattern analysis, and token-level importance enabling systematic identification of architectures with genuine medical domain understanding versus those relying on superficial pattern matching. Three mechanisms for clinical transparency:
 | # | Method | Description | Output |
 |---|--------|-------------|--------|
 | 1 | **Evidence Attribution** | Traces each generated section to retrieved clinical cases | Similarity scores per section |
