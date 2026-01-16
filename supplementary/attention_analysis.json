@@ -1,0 +1,50 @@
+[
+  {
+    "note_id": "12601669-DS-21",
+    "num_tokens": 512,
+    "num_medical_tokens": 3,
+    "medical_token_attention": 0.0006427764892578125,
+    "medical_tokens": [
+      "CT",
+      "ml",
+      "ml"
+    ]
+  },
+  {
+    "note_id": "10139228-DS-11",
+    "num_tokens": 512,
+    "num_medical_tokens": 0,
+    "medical_token_attention": 0.0,
+    "medical_tokens": []
+  },
+  {
+    "note_id": "15355703-DS-9",
+    "num_tokens": 512,
+    "num_medical_tokens": 2,
+    "medical_token_attention": 0.0022296905517578125,
+    "medical_tokens": [
+      "\u2581DM",
+      "\u2581DM"
+    ]
+  },
+  {
+    "note_id": "13465746-DS-34",
+    "num_tokens": 512,
+    "num_medical_tokens": 3,
+    "medical_token_attention": 0.0010175704956054688,
+    "medical_tokens": [
+      "CT",
+      "k",
+      "K"
+    ]
+  },
+  {
+    "note_id": "11200313-DS-12",
+    "num_tokens": 512,
+    "num_medical_tokens": 1,
+    "medical_token_attention": 0.0010271072387695312,
+    "medical_tokens": [
+      "MI"
+    ]
+  }
+]

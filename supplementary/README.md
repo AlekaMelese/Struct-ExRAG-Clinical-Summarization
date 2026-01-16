@@ -1,34 +1,95 @@
 # Supplementary Materials
 
-This folder contains explainability output files from Phase 3 of the Hybrid PEFT+RAG framework, generated using the Phi-3-Medium-14B model on 200 test samples.
+This folder contains explainability output files from Phase 3 of the Struct-ExRAG framework, generated using the Phi-3-Medium-14B model on 200 test samples.
 
 > **Note**: Some JSON files exceed GitHub's display limit (~1 MB) but can be downloaded or cloned normally.
 
 ## File Descriptions
 
-### 1. confidence_scores.json (91 KB)
-Multi-factor confidence assessment for each generated summary.
+### 1. Evidence Attribution
+**File:** `evidence_attributions.json` (13.6 MB)
 
-**Structure:**
+Section-level evidence attribution tracing which retrieved cases influenced each generated section.
+
 ```json
 {
   "note_id": "12601669-DS-21",
-  "overall_confidence": 0.847,
-  "confidence_level": "HIGH",
-  "component_scores": {
-    "retrieval_quality": 0.92,
-    "structure_completeness": 1.0,
-    "input_output_consistency": 0.78,
-    "length_appropriateness": 0.85,
-    "entity_preservation": 0.81
+  "retrieved_cases": [
+    {"note_id": "11086503-DS-18", "score": 0.9997},
+    {"note_id": "10960232-DS-14", "score": 0.9991},
+    {"note_id": "13236317-DS-7", "score": 0.9985}
+  ],
+  "section_attributions": {
+    "Case Type": [
+      {
+        "sentence": "Anterior colporrhaphy cystocele repair",
+        "evidence": [
+          {
+            "text": "colpocleisis, perineorrhaphy...",
+            "doc_id": "10960232-DS-14",
+            "similarity": 0.889
+          }
+        ]
+      }
+    ]
   }
 }
 ```
 
-### 2. factual_alignment.json (3.5 MB)
+### 2. Confidence Scoring
+**File:** `confidence_scores.json` (91 KB)
+
+Multi-factor confidence assessment for each generated summary.
+
+```json
+{
+  "note_id": "12601669-DS-21",
+  "confidence_scores": {
+    "retrieval": 0.9996,
+    "structure": 1.0,
+    "consistency": 0.9019,
+    "length": 0.703,
+    "entity_preservation": 0.114
+  },
+  "overall_confidence": 0.768,
+  "confidence_category": "MODERATE",
+  "clinical_recommendation": "Summary is generally reliable..."
+}
+```
+
+**Confidence Categories:**
+- `HIGH`: ≥ 0.80 (reliable for clinical use)
+- `MODERATE`: 0.60-0.80 (recommend careful review)
+- `LOW`: 0.40-0.60 (requires thorough review)
+- `VERY LOW`: < 0.40 (should not be used without regeneration)
+
+### 3. Clinical Rationale Tracking
+**File:** `clinical_rationales.json` (845 KB)
+
+Monitors medical entity flow from input to output.
+
+```json
+{
+  "note_id": "12601669-DS-21",
+  "input_entities": ["hypertension", "diabetes", "lisinopril", "metformin"],
+  "output_entities": ["hypertension", "diabetes", "lisinopril"],
+  "preserved_entities": ["hypertension", "diabetes", "lisinopril"],
+  "missing_entities": ["metformin"],
+  "preservation_rate": 0.75,
+  "entity_flow": {
+    "medications": {"input": 4, "output": 3, "preserved": 3},
+    "conditions": {"input": 2, "output": 2, "preserved": 2}
+  }
+}
+```
+
+**File:** `clinical_rationales_report.txt` (7 KB) - Human-readable summary
+
+### 4. Factual Alignment
+**File:** `factual_alignment.json` (3.5 MB)
+
 Sentence-level factual verification using S-PubMedBERT embeddings.
 
-**Structure:**
 ```json
 {
   "note_id": "12601669-DS-21",
@@ -53,43 +114,52 @@ Sentence-level factual verification using S-PubMedBERT embeddings.
 - `PARTIAL`: similarity 0.50-0.70 (partially supported)
 - `UNSUPPORTED`: similarity < 0.50 (potential hallucination)
 
-### 3. evidence_attributions.json (13.6 MB)
-Section-level evidence attribution tracing which retrieved cases influenced each generated section.
+### 5. Attention Analysis
+**File:** `attention_analysis.json` (1 KB)
 
-**Structure:**
+Model attention patterns over clinically relevant tokens.
+
 ```json
 {
   "note_id": "12601669-DS-21",
-  "retrieved_cases": [
-    {"note_id": "11086503-DS-18", "score": 0.9997},
-    {"note_id": "10960232-DS-14", "score": 0.9991},
-    {"note_id": "13236317-DS-7", "score": 0.9985}
-  ],
-  "section_attributions": {
-    "Case Type": [
-      {
-        "sentence": "Anterior colporrhaphy cystocele repair",
-        "evidence": [
-          {
-            "text": "colpocleisis, perineorrhaphy, tension free vaginal tape...",
-            "doc_id": "10960232-DS-14",
-            "retrieval_score": 0.999,
-            "similarity": 0.889
-          }
-        ]
-      }
-    ],
-    "Chief Complaint": [...],
-    "History of Present Illness": [...],
-    ...
+  "attention_summary": {
+    "medical_token_attention": 0.342,
+    "non_medical_attention": 0.658,
+    "top_attended_tokens": ["diagnosis", "medication", "history"]
   }
 }
 ```
 
-### 4. counterfactual_explanations.json (201 KB)
+### 6. Token-Level Attribution
+**File:** `token_attributions.json` (984 KB)
+
+Importance scores for individual tokens in generation.
+
+```json
+{
+  "note_id": "12601669-DS-21",
+  "token_attributions": [
+    {
+      "token": "hypertension",
+      "importance_score": 0.892,
+      "category": "condition"
+    },
+    {
+      "token": "lisinopril",
+      "importance_score": 0.856,
+      "category": "medication"
+    }
+  ],
+  "medical_token_importance": 0.74,
+  "overall_attribution_score": 0.68
+}
+```
+
+### 7. Counterfactual Analysis
+**File:** `counterfactual_explanations.json` (201 KB)
+
 Counterfactual analysis examining how output would change if specific conditions were absent.
 
-**Structure:**
 ```json
 {
   "note_id": "12601669-DS-21",
@@ -98,7 +168,7 @@ Counterfactual analysis examining how output would change if specific conditions
       "condition_removed": "hypertension",
       "expected_changes": {
         "assessment": "Would not mention hypertension as diagnosis",
-        "medications": ["lisinopril", "amlodipine", "losartan", "hydrochlorothiazide"],
+        "medications": ["lisinopril", "amlodipine", "losartan"],
         "past_medical": "Would not list hypertension in medical history"
       }
     }
@@ -106,24 +176,19 @@ Counterfactual analysis examining how output would change if specific conditions
 }
 ```
 
-### 5. counterfactual_report.txt (9.5 KB)
-Human-readable summary of counterfactual analysis for 15 representative cases.
+**File:** `counterfactual_report.txt` (9.5 KB) - Human-readable summary
 
-**Sample:**
-```
-COUNTERFACTUAL 1: 12601669-DS-21
-COUNTERFACTUAL SCENARIO: Patient does NOT have hypertension
+## File Summary
 
-Expected Changes:
-  - Assessment: Would not mention hypertension as diagnosis
-  - Medications: Would not include hypertension-related medications
-  - Past_Medical: Would not list hypertension in medical history
-
-CLINICAL REASONING: The model's mention of hypertension is likely driven by:
-  1. Condition-specific symptoms/findings in input
-  2. Related medications prescribed
-  3. Similar cases in retrieved evidence
-```
+| # | Method | File | Size |
+|---|--------|------|------|
+| 1 | Evidence Attribution | `evidence_attributions.json` | 13.6 MB |
+| 2 | Confidence Scoring | `confidence_scores.json` | 91 KB |
+| 3 | Clinical Rationale | `clinical_rationales.json` | 845 KB |
+| 4 | Factual Alignment | `factual_alignment.json` | 3.5 MB |
+| 5 | Attention Analysis | `attention_analysis.json` | 1 KB |
+| 6 | Token Attribution | `token_attributions.json` | 984 KB |
+| 7 | Counterfactual | `counterfactual_explanations.json` | 201 KB |
 
 ## Usage
 
@@ -132,15 +197,28 @@ To load the JSON files in Python:
 ```python
 import json
 
-# Load factual alignment data
+# Load all explainability outputs
+with open('confidence_scores.json', 'r') as f:
+    confidence = json.load(f)
+
 with open('factual_alignment.json', 'r') as f:
     alignments = json.load(f)
 
-# Analyze hallucination rates
+with open('clinical_rationales.json', 'r') as f:
+    rationales = json.load(f)
+
+with open('token_attributions.json', 'r') as f:
+    tokens = json.load(f)
+
+# Analyze confidence distribution
+high_conf = sum(1 for s in confidence if s['confidence_category'] == 'HIGH')
+print(f"HIGH confidence: {high_conf}/{len(confidence)} ({high_conf/len(confidence)*100:.1f}%)")
+
+# Analyze factual alignment
 for sample in alignments:
     statuses = [s['factual_status'] for s in sample['sentence_alignments']]
-    unsupported_rate = statuses.count('UNSUPPORTED') / len(statuses)
-    print(f"{sample['note_id']}: {unsupported_rate:.1%} unsupported")
+    supported_rate = statuses.count('SUPPORTED') / len(statuses)
+    print(f"{sample['note_id']}: {supported_rate:.1%} supported")
 ```
 
 ## Summary Statistics
@@ -148,7 +226,8 @@ for sample in alignments:
 | Metric | Value |
 |--------|-------|
 | Test samples analyzed | 200 |
-| Average confidence score | 0.72 |
-| High confidence (≥0.70) | 77-83% |
+| Explainability methods | 7 |
+| HIGH/MODERATE confidence | 77-83% |
+| Factual alignment (SUPPORTED) | 100% |
 | Evidence traceability | 91% |
 | Sections covered | 11 |

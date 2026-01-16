@@ -1,0 +1,121 @@
+================================================================================
+CLINICAL RATIONALE REPORT
+Medical RAG System
+================================================================================
+
+RETRIEVAL METHODOLOGY
+--------------------------------------------------------------------------------
+This system uses Hybrid PEFT + RAG approach:
+
+1. PHASE 1 - Fine-Tuning (PEFT):
+   • Phi-3-Medium-14B fine-tuned on medical discharge summaries
+   • Learns clinical domain knowledge and 11-section structured format
+
+2. PHASE 2 - RAG Retrieval (Internal Use Only):
+   • Embedding Model: pritamdeka/S-PubMedBert-MS-MARCO
+   • Reranker: ncbi/MedCPT-Cross-Encoder
+   • Pipeline: Dense retrieval (top 20) → Reranking (top 3)
+
+3. IMPORTANT: Retrieved Examples Are NOT Shown to Model
+   • Retrieval performed but examples NOT included in generation prompt
+   • Model generates summaries ONLY from input patient note
+   • Retrieved cases used internally for format validation/tracking
+   • This prevents any possibility of content copying from retrieved cases
+
+4. GENERATION APPROACH:
+   • Input: Patient's clinical note only
+   • Process: Fine-tuned model extracts/summarizes medical facts
+   • Output: 11-section structured discharge summary
+   • Source: All medical content derived from input note only
+
+================================================================================
+
+
+CASE 1: 12601669-DS-21
+--------------------------------------------------------------------------------
+INPUT ANALYSIS: Primary conditions: hypertension; Active medications: 11 identified
+EVIDENCE RETRIEVAL: 3 structurally similar cases retrieved (top relevance: 1.000)
+  → Note: Retrieved examples NOT shown to model - used only for internal format validation
+SUMMARY GENERATION: Generated directly from input note using fine-tuned model (no retrieved content used)
+WARNING: 10 entities from input not found in summary - recommend verification
+
+
+CASE 2: 10139228-DS-11
+--------------------------------------------------------------------------------
+INPUT ANALYSIS: Active medications: 9 identified; Procedures: surgery, SURGERY
+EVIDENCE RETRIEVAL: 3 structurally similar cases retrieved (top relevance: 0.999)
+  → Note: Retrieved examples NOT shown to model - used only for internal format validation
+SUMMARY GENERATION: Generated directly from input note using fine-tuned model (no retrieved content used)
+WARNING: 8 entities from input not found in summary - recommend verification
+
+
+CASE 3: 15355703-DS-9
+--------------------------------------------------------------------------------
+INPUT ANALYSIS: Primary conditions: diabetes, pneumonia, hypertension, Diabetes; Active medications: 21 identified; Procedures: imaging, X-ray
+EVIDENCE RETRIEVAL: 3 structurally similar cases retrieved (top relevance: 1.000)
+  → Note: Retrieved examples NOT shown to model - used only for internal format validation
+SUMMARY GENERATION: Generated directly from input note using fine-tuned model (no retrieved content used)
+WARNING: 21 entities from input not found in summary - recommend verification
+
+
+CASE 4: 13465746-DS-34
+--------------------------------------------------------------------------------
+INPUT ANALYSIS: Primary conditions: Pneumonia, hypertension, pneumonia; Active medications: 19 identified; Lab values documented: 1; Procedures: imaging, IMAGING, x-ray
+EVIDENCE RETRIEVAL: 3 structurally similar cases retrieved (top relevance: 1.000)
+  → Note: Retrieved examples NOT shown to model - used only for internal format validation
+SUMMARY GENERATION: Generated directly from input note using fine-tuned model (no retrieved content used)
+WARNING: 19 entities from input not found in summary - recommend verification
+
+
+CASE 5: 11200313-DS-12
+--------------------------------------------------------------------------------
+INPUT ANALYSIS: Primary conditions: diabetes, Hypertension, CAD, hypertension, Diabetes; Procedures: imaging, IMAGING, Catheterization, surgery
+EVIDENCE RETRIEVAL: 3 structurally similar cases retrieved (top relevance: 1.000)
+  → Note: Retrieved examples NOT shown to model - used only for internal format validation
+SUMMARY GENERATION: Generated directly from input note using fine-tuned model (no retrieved content used)
+
+
+CASE 6: 16986562-DS-14
+--------------------------------------------------------------------------------
+INPUT ANALYSIS: Active medications: 9 identified; Procedures: imaging, IMAGING
+EVIDENCE RETRIEVAL: 3 structurally similar cases retrieved (top relevance: 1.000)
+  → Note: Retrieved examples NOT shown to model - used only for internal format validation
+SUMMARY GENERATION: Generated directly from input note using fine-tuned model (no retrieved content used)
+WARNING: 9 entities from input not found in summary - recommend verification
+
+
+CASE 7: 17113015-DS-8
+--------------------------------------------------------------------------------
+INPUT ANALYSIS: Active medications: 5 identified; Procedures: surgery
+EVIDENCE RETRIEVAL: 3 structurally similar cases retrieved (top relevance: 1.000)
+  → Note: Retrieved examples NOT shown to model - used only for internal format validation
+SUMMARY GENERATION: Generated directly from input note using fine-tuned model (no retrieved content used)
+WARNING: 5 entities from input not found in summary - recommend verification
+
+
+CASE 8: 14366826-DS-20
+--------------------------------------------------------------------------------
+INPUT ANALYSIS: Active medications: 1 identified
+EVIDENCE RETRIEVAL: 3 structurally similar cases retrieved (top relevance: 1.000)
+  → Note: Retrieved examples NOT shown to model - used only for internal format validation
+SUMMARY GENERATION: Generated directly from input note using fine-tuned model (no retrieved content used)
+ENTITY PRESERVATION: 1 key medical entities preserved from input
+
+
+CASE 9: 15331254-DS-18
+--------------------------------------------------------------------------------
+INPUT ANALYSIS: Primary conditions: hypertension; Active medications: 20 identified; Procedures: surgery
+EVIDENCE RETRIEVAL: 3 structurally similar cases retrieved (top relevance: 1.000)
+  → Note: Retrieved examples NOT shown to model - used only for internal format validation
+SUMMARY GENERATION: Generated directly from input note using fine-tuned model (no retrieved content used)
+WARNING: 16 entities from input not found in summary - recommend verification
+
+
+CASE 10: 14097607-DS-28
+--------------------------------------------------------------------------------
+INPUT ANALYSIS: Active medications: 1 identified; Procedures: SURGERY, Imaging
+EVIDENCE RETRIEVAL: 3 structurally similar cases retrieved (top relevance: 1.000)
+  → Note: Retrieved examples NOT shown to model - used only for internal format validation
+SUMMARY GENERATION: Generated directly from input note using fine-tuned model (no retrieved content used)
+WARNING: 1 entities from input not found in summary - recommend verification
+
