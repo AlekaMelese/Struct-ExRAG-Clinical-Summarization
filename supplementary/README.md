@@ -1,6 +1,6 @@
 # Supplementary Materials
 
-This folder contains explainability output files from Phase 3 of the Struct-ExRAG framework, generated using the Phi-3-Medium-14B model on 200 test samples.
+This folder contains explainability output files from Phase 3 of the Struct-ExRAG framework, generated using the Phi-3-Medium-14B model.
 
 > **Note**: Some JSON files exceed GitHub's display limit (~1 MB) but can be downloaded or cloned normally.
 
@@ -226,7 +226,7 @@ for sample in alignments:
 | Metric | Value |
 |--------|-------|
 | Explainability methods | 7 |
-| HIGH/MODERATE confidence | 77-83% |
+| HIGH/MODERATE confidence | 84.5-87% |
 | Factual alignment (SUPPORTED) | 100% |
 | Evidence traceability | 91% |
 | Sections covered | 11 |
