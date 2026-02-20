@@ -371,7 +371,7 @@ python src/explainability/run_all_explainability.py --skip 5 6
 
 | Metric | Value |
 |--------|-------|
-| HIGH/MODERATE Confidence | 77-83% |
+| HIGH/MODERATE Confidence | 84.5-87% |
 | Evidence Traceability | 91% |
 | Factual Alignment (SUPPORTED) | 100% |
 | Structure Completeness | 100% |
