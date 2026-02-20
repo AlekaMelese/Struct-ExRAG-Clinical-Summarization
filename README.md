@@ -375,7 +375,7 @@ python src/explainability/run_all_explainability.py --skip 5 6
 | Evidence Traceability | 91% |
 | Factual Alignment (SUPPORTED) | 100% |
 | Structure Completeness | 100% |
-
+<!-- 
 ## Citation
 
 ```bibtex
@@ -386,7 +386,7 @@ python src/explainability/run_all_explainability.py --skip 5 6
   year={2025}
 }
 ```
-
+ -->
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
