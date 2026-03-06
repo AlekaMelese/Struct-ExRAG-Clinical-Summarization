@@ -1,6 +1,6 @@
-# Struct-ExRAG: A Hybrid Fine-Tuning and RAG Fusion Framework with Multi-Dimensional Explainability for Structured Clinical Discharge Summarization
+# Struct-ExRAG: Explainable Structured Clinical Discharge Summarization Using Hybrid Fine-Tuning and RAG with Large Language Models
 
-This repository contains the implementation for **"Reducing Hallucination in Clinical Discharge Summarization via Hybrid PEFT and RAG Fusion Framework with Seven-Dimensional Explainability"**.
+This repository contains the implementation for **"Reducing Hallucination in Clinical Discharge Summarization via Hybrid PEFT and RAG Framework with Seven-Dimensional Explainability"**.
 
 ## Overview
 
