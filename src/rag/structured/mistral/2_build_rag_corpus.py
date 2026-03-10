@@ -1,24 +1,3 @@
-#!/usr/bin/env python3
-"""
-Phase 2 - Step 2: Build RAG Corpus with Medical-Domain Embeddings
-Creates FAISS and BM25 indices based on structured_target similarity
-Uses pritamdeka/S-PubMedBert-MS-MARCO for medical-domain semantic matching
-"""
-
-import os
-import sys
-
-# CRITICAL: Set cache location BEFORE importing anything from transformers/sentence_transformers
-# This avoids stale file handle errors from old cache
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-LOCAL_CACHE = os.path.join(SCRIPT_DIR, "models", "huggingface_cache")
-os.makedirs(LOCAL_CACHE, exist_ok=True)
-
-os.environ['HF_HOME'] = LOCAL_CACHE
-os.environ['TRANSFORMERS_CACHE'] = LOCAL_CACHE
-os.environ['SENTENCE_TRANSFORMERS_HOME'] = LOCAL_CACHE
-
-# Now safe to import
 import pandas as pd
 import numpy as np
 import pickle
